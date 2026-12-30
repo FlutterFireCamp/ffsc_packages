@@ -1,0 +1,25 @@
+# Dart and Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+doc/api/
+
+# Editors and operating systems
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Personal tool settings
+.claude/settings.local.json
+
+# Secrets: never commit these
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+*service-account*.json

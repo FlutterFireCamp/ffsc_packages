@@ -1,0 +1,23 @@
+# ffsc_packages
+
+Open source Dart and Flutter packages maintained by
+[FlutterFire Camp](https://flutterfirecamp.dev).
+
+Each package has its own version, changelog and release cycle, and is published
+separately on [pub.dev](https://pub.dev).
+
+## Status
+
+The repository is being set up. No package has been published yet.
+
+## Contributing
+
+- [Contributing guide](CONTRIBUTING.md): how to propose a change
+- [Governance](docs/governance/GOVERNANCE.md): roles, permissions and decisions
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Support](SUPPORT.md): where to ask a question or report a bug
+- [Security policy](SECURITY.md): how to report a vulnerability privately
+
+## License
+
+[MIT](LICENSE)
