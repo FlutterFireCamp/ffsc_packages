@@ -1,0 +1,16 @@
+name: repo_tool
+description: Maintenance scripts for this repository. Never published.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+resolution: workspace
+
+dependencies:
+  args: ^2.7.0
+  path: ^1.9.1
+  yaml_edit: ^2.2.4
+
+dev_dependencies:
+  test: ^1.26.0
+  yaml: ^3.1.3

@@ -1,0 +1,36 @@
+name: ffsc_packages_workspace
+description: Workspace for the FlutterFire Camp packages. Never published.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+# `dart run tool/bin/create_package.dart` adds new packages to this list.
+workspace:
+  - tool
+
+dev_dependencies:
+  lints: ^6.1.0
+  melos: ^8.11.1
+
+melos:
+  repository: https://github.com/FlutterFireCamp/ffsc_packages
+
+  ide:
+    intellij:
+      enabled: false
+
+  command:
+    version:
+      # Each package has its own version and changelog.
+      mode: independent
+      workspaceChangelog: false
+      includeScopes: false
+
+  scripts:
+    check:
+      description: Run the checks required before opening a pull request.
+      steps:
+        - dart run melos format --output none --set-exit-if-changed
+        - dart run melos analyze
+        - dart run melos test

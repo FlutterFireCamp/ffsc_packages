@@ -15,6 +15,44 @@ Issues and pull request discussions can be in English or French.
 - **Vulnerability:** do not open an issue. Follow the
   [security policy](SECURITY.md).
 
+## Set up your machine
+
+Use **Flutter 3.47.6**, the reference version of this repository. Another version
+may format the code differently.
+
+```shell
+git clone https://github.com/FlutterFireCamp/ffsc_packages.git
+cd ffsc_packages
+flutter pub get
+```
+
+Run these commands from the root of the repository:
+
+| Command | What it does |
+|---|---|
+| `dart run melos run check` | Checks formatting, analysis and tests in every package |
+| `dart run melos format` | Formats the code |
+| `dart run melos test --scope=my_package` | Tests a single package |
+
+Run `dart run melos run check` before you open a pull request.
+
+### Create a package
+
+Once the package has been agreed in an issue:
+
+```shell
+dart run tool/bin/create_package.dart my_package -d "What the package does, in 60 to 180 characters."
+```
+
+Add `--flutter` only if the package needs the Flutter SDK. Then run
+`flutter pub get`, and replace the sample code.
+
+### Standards
+
+- [Code and architecture](docs/standards/CODE_AND_ARCHITECTURE.md)
+- [Testing and documentation](docs/standards/TESTING_AND_DOCUMENTATION.md)
+- [Dependencies and versioning](docs/standards/DEPENDENCIES_AND_VERSIONING.md)
+
 ## Workflow
 
 `main` is the only long-lived branch and must always be releasable.
