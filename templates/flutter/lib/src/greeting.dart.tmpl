@@ -1,0 +1,15 @@
+import 'package:flutter/widgets.dart';
+
+/// Displays a greeting.
+///
+/// This is sample code: replace it with the first feature of the package.
+class Greeting extends StatelessWidget {
+  /// Creates a greeting for [name].
+  const Greeting({required this.name, super.key});
+
+  /// Who to greet.
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Text('Hello, $name!');
+}

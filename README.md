@@ -10,6 +10,15 @@ separately on [pub.dev](https://pub.dev).
 
 The repository is being set up. No package has been published yet.
 
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `packages/` | The packages, once the first one is created |
+| `templates/` | The files used to create a new package |
+| `tool/` | The scripts that maintain this repository |
+| `docs/` | [Standards](docs/standards), [decisions](docs/decisions) and [governance](docs/governance) |
+
 ## Contributing
 
 - [Contributing guide](CONTRIBUTING.md): how to propose a change
