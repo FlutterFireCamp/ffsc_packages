@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a new feature or a new package.
+labels: [enhancement]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Leave empty to suggest a new package.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to do, and why is it difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to have?
+      description: An example of the code you would like to write helps a lot.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to work on it.

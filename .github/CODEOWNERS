@@ -1,0 +1,17 @@
+# Changes to these files need a review from the Lead or the Maintainer.
+# Keep this list in line with docs/governance/GOVERNANCE.md.
+
+# Files at the root of the repository
+/*                         @suprac0de @glosings0n
+
+/.claude/                  @suprac0de @glosings0n
+/.githooks/                @suprac0de @glosings0n
+/.github/                  @suprac0de @glosings0n
+/docs/decisions/           @suprac0de @glosings0n
+/docs/governance/          @suprac0de @glosings0n
+/docs/standards/           @suprac0de @glosings0n
+/templates/                @suprac0de @glosings0n
+/tool/                     @suprac0de @glosings0n
+
+# Dependencies and versions of the packages
+/packages/*/pubspec.yaml   @suprac0de @glosings0n

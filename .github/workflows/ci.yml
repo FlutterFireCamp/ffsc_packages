@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The job names are required by .github/rulesets/main.json: change both together.
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - run: flutter pub get --enforce-lockfile
+      - name: Check formatting
+        run: dart run melos format --output none --set-exit-if-changed
+      - name: Analyze
+        run: dart run melos analyze
+      - name: Test
+        run: dart run melos test
+      - name: Check that packages can be published
+        run: dart run melos exec --no-private -- dart pub publish --dry-run
+
+  # Finds problems with the newest Flutter and the newest dependencies.
+  test-latest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+        with:
+          version: 3.50.4
+      - run: flutter pub upgrade
+      - run: dart run melos test
+
+  # Creates one package of each kind and checks that it is ready to use.
+  templates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DESCRIPTION: A sample package used to verify that the templates pass every check.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - run: dart pub get
+      - run: dart run tool/bin/create_package.dart sample_dart -d "$DESCRIPTION"
+      - run: dart run tool/bin/create_package.dart sample_flutter --flutter -d "$DESCRIPTION"
+      - run: flutter pub get
+      - run: dart run melos run check
+      # Publishing reports a warning when files are not committed.
+      - run: |
+          git add --all
+          git -c user.name=ci -c user.email=ci@example.invalid commit --quiet --message "test: samples"
+          dart run melos exec --scope="sample_*" -- dart pub publish --dry-run

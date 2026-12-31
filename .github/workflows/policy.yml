@@ -1,0 +1,40 @@
+name: Policy
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: policy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The job name is required by .github/rulesets/main.json: change both together.
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - name: Check the pull request
+        if: github.event_name == 'pull_request'
+        # Untrusted text goes through the environment, never into the script.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+        run: dart tool/bin/check_commits.dart pull-request "$RANGE"
+      - name: Check the commits on main
+        if: github.event_name == 'push'
+        env:
+          RANGE: ${{ github.event.before }}..${{ github.event.after }}
+        run: dart tool/bin/check_commits.dart main "$RANGE"

@@ -44,10 +44,14 @@ Record in `docs/decisions/`.
 
 Changes to these files need a review from the Lead or the Maintainer:
 
-- `.github/`: workflows, code owners, rulesets and templates
-- `docs/governance/`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` and
-  `LICENSE`
-- configuration files at the root of the repository
+- every file at the root of the repository
+- `.github/`, `.githooks/` and `.claude/`: CI, templates, rulesets and hooks
+- `docs/`: governance, standards and decisions
+- `templates/` and `tool/`: what new packages are made of, and the scripts that CI
+  runs
+- the `pubspec.yaml` of each package: its dependencies and version
+
+They are listed in [`CODEOWNERS`](../../.github/CODEOWNERS).
 
 There are two owners on purpose. Nobody can approve their own pull request, so a
 single owner could never get their own changes approved.
@@ -60,7 +64,7 @@ single owner could never get their own changes approved.
 | Force push and deletion blocked | Yes | Yes |
 | Review conversations resolved | Yes | Yes |
 | Squash merge only | Yes | Yes |
-| CI checks pass | As soon as CI exists | Yes |
+| CI checks pass: `check`, `test-latest`, `templates`, `policy` | Yes | Yes |
 | Approvals required | 0 | 1 |
 | Code owner review on sensitive files | No | Yes |
 
@@ -83,6 +87,25 @@ request. A bypass is allowed only to:
 The pull request explains why the bypass was needed. The Maintainer reviews it
 within two working days after the merge, and any problem found is fixed in a new
 pull request.
+
+## Authorship checks
+
+The rules are in the [contributing guide](../../CONTRIBUTING.md#authorship). They
+are checked in several places, because no single control is enough:
+
+| When | Control | What it cannot do |
+|---|---|---|
+| Before a commit | Git hook | Each person must enable it, and can skip it |
+| On a pull request | `policy` check, required to merge | It only knows the usual forms of co-author trailers and tool signatures |
+| On merge | Squash with the pull request title as the only message | The person who merges can still edit the message |
+| On `main` | `policy` check after each merge | It reports a problem but cannot undo it, since `main` is never rewritten |
+
+GitHub can block such a commit completely only with rules reserved for its
+Enterprise plan. No tool can tell that AI was used if the commit does not say so:
+that part relies on trust.
+
+If a co-author reaches `main`, the Lead opens an issue that names the commit and
+explains how it happened.
 
 ## Communication
 
