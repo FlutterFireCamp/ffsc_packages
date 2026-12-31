@@ -32,7 +32,7 @@ someone leaves the team or changes role.
 | Implementation details inside a package | The author and the reviewer |
 | Public API of a package, new dependency | The Maintainer or the Lead |
 | New package, breaking change, architecture, standards | The Lead, after discussion in an issue |
-| Governance, permissions, release | The Lead |
+| Governance, permissions, [release](../release/RELEASE_PROCESS.md) | The Lead |
 
 We look for agreement first. If there is none after a reasonable discussion, the
 Lead decides and writes down the reason in the issue or pull request.
@@ -46,7 +46,7 @@ Changes to these files need a review from the Lead or the Maintainer:
 
 - every file at the root of the repository
 - `.github/`, `.githooks/` and `.claude/`: CI, templates, rulesets and hooks
-- `docs/`: governance, standards and decisions
+- `docs/`: governance, standards, decisions and release process
 - `templates/` and `tool/`: what new packages are made of, and the scripts that CI
   runs
 - the `pubspec.yaml` of each package: its dependencies and version
@@ -58,23 +58,19 @@ single owner could never get their own changes approved.
 
 ## Protection of `main`
 
-| Rule | Initial setup | Once the team has validated the setup |
-|---|---|---|
-| Changes go through a pull request | Yes | Yes |
-| Force push and deletion blocked | Yes | Yes |
-| Review conversations resolved | Yes | Yes |
-| Squash merge only | Yes | Yes |
-| CI checks pass: `check`, `test-latest`, `templates`, `policy` | Yes | Yes |
-| Approvals required | 0 | 1 |
-| Code owner review on sensitive files | No | Yes |
+- Changes go through a pull request, which is squashed into one commit.
+- One approval is required, from someone other than the author. A new push
+  cancels earlier approvals.
+- Sensitive files also need the approval of the Lead or the Maintainer.
+- The `check`, `test-latest`, `templates` and `policy` checks pass.
+- Review conversations are resolved.
+- Force pushes and deletion are blocked.
 
-During the initial setup the Lead works alone, so requiring an approval would
-block every change. The initial setup ends before work on the first package
-starts.
+Release tags are protected too: only the Lead and the Maintainer can create them,
+and nobody can move or delete them.
 
-The active rules are kept in
-[`.github/rulesets/main.json`](../../.github/rulesets/main.json). Any change to
-the GitHub settings must be made in that file too.
+The active rules are kept in [`.github/rulesets/`](../../.github/rulesets). Any
+change to the GitHub settings must be made in these files too.
 
 ### Emergency bypass
 
