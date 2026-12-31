@@ -29,6 +29,18 @@
         "required_review_thread_resolution": true,
         "allowed_merge_methods": ["squash"]
       }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [
+          { "context": "check", "integration_id": 15368 },
+          { "context": "test-latest", "integration_id": 15368 },
+          { "context": "templates", "integration_id": 15368 },
+          { "context": "policy", "integration_id": 15368 }
+        ]
+      }
     }
   ]
 }

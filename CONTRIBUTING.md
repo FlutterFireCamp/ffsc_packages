@@ -24,7 +24,11 @@ may format the code differently.
 git clone https://github.com/FlutterFireCamp/ffsc_packages.git
 cd ffsc_packages
 flutter pub get
+git config core.hooksPath .githooks
 ```
+
+The last command enables a Git hook that rejects a commit message with a
+co-author or an AI tool signature.
 
 Run these commands from the root of the repository:
 
@@ -34,7 +38,8 @@ Run these commands from the root of the repository:
 | `dart run melos format` | Formats the code |
 | `dart run melos test --scope=my_package` | Tests a single package |
 
-Run `dart run melos run check` before you open a pull request.
+Run `dart run melos run check` before you open a pull request. CI runs the same
+checks, and also tests your change with the latest Flutter version.
 
 ### Create a package
 
@@ -109,7 +114,7 @@ Dependabot is the only exception: it authors its own dependency updates.
 
 If a commit on your branch breaks these rules, rewrite it before asking for a
 review: `git commit --amend` for the last commit, `git rebase -i main` for older
-ones.
+ones. CI checks these rules on every pull request.
 
 ## Pull requests
 

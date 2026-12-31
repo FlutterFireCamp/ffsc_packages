@@ -1,5 +1,7 @@
 # ffsc_packages
 
+[![CI](https://github.com/FlutterFireCamp/ffsc_packages/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FlutterFireCamp/ffsc_packages/actions/workflows/ci.yml)
+
 Open source Dart and Flutter packages maintained by
 [FlutterFire Camp](https://flutterfirecamp.dev).
 
