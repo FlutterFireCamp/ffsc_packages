@@ -59,4 +59,5 @@ A published version can never be replaced. If it is broken, publish a fix.
 - Melos writes the changelog of each package from the commits. Edit it before
   the release if an entry is not clear to users.
 - A release is tagged `<package>-v<version>`, for example `my_package-v1.2.0`.
-- Never create, move or delete a release tag outside the release process.
+- Never create a release tag outside the
+  [release process](../release/RELEASE_PROCESS.md).

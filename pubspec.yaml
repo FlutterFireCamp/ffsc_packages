@@ -26,6 +26,8 @@ melos:
       mode: independent
       workspaceChangelog: false
       includeScopes: false
+      # Fetching tags uses `git pull`, which fails on a new release branch.
+      fetchTags: false
 
   scripts:
     check:

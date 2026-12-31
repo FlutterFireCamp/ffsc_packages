@@ -19,7 +19,7 @@ The repository is being set up. No package has been published yet.
 | `packages/` | The packages, once the first one is created |
 | `templates/` | The files used to create a new package |
 | `tool/` | The scripts that maintain this repository |
-| `docs/` | [Standards](docs/standards), [decisions](docs/decisions) and [governance](docs/governance) |
+| `docs/` | [Standards](docs/standards), [decisions](docs/decisions), [release process](docs/release) and [governance](docs/governance) |
 
 ## Contributing
 

@@ -58,6 +58,9 @@ Add `--flutter` only if the package needs the Flutter SDK. Then run
 - [Testing and documentation](docs/standards/TESTING_AND_DOCUMENTATION.md)
 - [Dependencies and versioning](docs/standards/DEPENDENCIES_AND_VERSIONING.md)
 
+Releases are handled by the Lead and the Maintainer. See the
+[release process](docs/release/RELEASE_PROCESS.md).
+
 ## Workflow
 
 `main` is the only long-lived branch and must always be releasable.
