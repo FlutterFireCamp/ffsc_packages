@@ -23,7 +23,7 @@ The repository is being set up. No package has been published yet.
 
 ## Contributing
 
-- [Contributing guide](CONTRIBUTING.md): how to propose a change
+- [Contributing guide](CONTRIBUTING.md): setup, workflow and commit rules
 - [Governance](docs/governance/GOVERNANCE.md): roles, permissions and decisions
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Support](SUPPORT.md): where to ask a question or report a bug
